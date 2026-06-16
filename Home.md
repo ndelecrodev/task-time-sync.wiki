@@ -1,6 +1,6 @@
 ## Home
 
-O Project Performance Dashboard é uma solução integrada desenvolvida para otimizar a gestão de equipes, centralizar indicadores de produtividade e automatizar o fluxo de acompanhamento de atividades. O sistema resolve o problema comum de descentralização de informações, unindo os dados de tarefas operacionais vindos do Jira com os registros de controle de horas de trabalho da equipe.
+O Spreadsheet Automation Project é uma solução integrada desenvolvida para otimizar a gestão de equipes, centralizar indicadores de produtividade e automatizar o fluxo de acompanhamento de atividades. O sistema resolve o problema comum de descentralização de informações, unindo os dados de tarefas operacionais vindos do Jira com os registros de controle de horas de trabalho da equipe.
 
 ### Objetivos do Sistema
 * Centralizar os indicadores de desempenho da equipe em uma única interface visual.
