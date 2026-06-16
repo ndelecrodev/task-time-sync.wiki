@@ -1,6 +1,6 @@
 ***
 
-### Project Performance Dashboard Wiki
+### Spreadsheet Automation Project
 
 Para dúvidas, suporte ou solicitações de novas funcionalidades, entre em contato com a equipe de engenharia de dados ou abra uma issue no repositório oficial do projeto.
 
