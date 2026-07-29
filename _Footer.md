@@ -1,9 +1,5 @@
 ***
 
-### Spreadsheet Automation Project
+Dúvidas ou sugestões: abra uma issue no repositório. Documentação técnica mais detalhada (arquitetura, modelo de dados, decisões de design) está em task-time-sync-docs: https://ndelecrodev.github.io/task-time-sync-docs/
 
-Para dúvidas, suporte ou solicitações de novas funcionalidades, entre em contato com a equipe de engenharia de dados ou abra uma issue no repositório oficial do projeto.
-
-Documentação atualizada em 2026. Todos os direitos reservados.
-
-[Ir para a Home](https://github.com/ndelecrodev/team-performance-tracker/wiki)
+[Ir para a Home](https://github.com/ndelecrodev/task-time-sync/wiki)
