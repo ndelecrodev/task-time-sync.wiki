@@ -1,15 +1,25 @@
-## Home
+O **task-time-sync** e um pipeline Python que sincroniza tarefas do Jira e apontamentos de hora do Clockify. Cada execucao atualiza tres destinos: uma planilha Excel, um banco Postgres hospedado no Supabase, e alertas de prazo no Microsoft Teams. Um dashboard web separado (quimia-dashboard) le o mesmo Postgres para dar ao time uma visao em tempo real, sem depender de abrir a planilha.
 
-O Spreadsheet Automation Project é uma solução integrada desenvolvida para otimizar a gestão de equipes, centralizar indicadores de produtividade e automatizar o fluxo de acompanhamento de atividades. O sistema resolve o problema comum de descentralização de informações, unindo os dados de tarefas operacionais vindos do Jira com os registros de controle de horas de trabalho da equipe.
+## Objetivos do Sistema
 
-### Objetivos do Sistema
-* Centralizar os indicadores de desempenho da equipe em uma única interface visual.
-* Eliminar o trabalho manual de exportação e tratamento de dados.
-* Fornecer visibilidade em tempo real sobre gargalos, atrasos e capacidade operacional.
-* Apoiar a tomada de decisão gerencial com base em métricas quantitativas de produtividade.
+* Unir tarefas do Jira e horas do Clockify numa unica fonte, sem exportacao manual.
+* Manter historico completo: nada e apagado. Uma tarefa que some do Jira e arquivada, nao removida.
+* Avisar o time no Teams antes que um prazo seja perdido.
+* Dar visibilidade em tempo real via um dashboard web, sem depender de quem abriu a planilha por ultimo.
 
-### Arquitetura Geral
-O sistema opera em um modelo descentralizado de duas camadas, garantindo a independência entre a extração e a visualização dos dados.
+## Arquitetura Geral
 
-1. Camada de Processamento (Backend em Python): Executa a autenticação na API do Jira, realiza a extração das tarefas via consultas estruturadas, processa a limpeza dos dados através da biblioteca Pandas e atualiza o arquivo Excel utilizando a biblioteca OpenPyXL.
-2. Camada de Visualização (Frontend em Excel): Atua como o motor de cálculo local e interface com o usuário. Utiliza fórmulas nativas para processar os dados brutos inseridos pelo Python e os exibe de forma consolidada no painel principal.
+O sistema tem tres camadas.
+
+**Coleta (Python)**: autentica no Jira e no Clockify, busca dado bruto, valida com Pydantic e grava nos dois destinos de armazenamento. Roda uma vez por dia, agendado via GitHub Actions.
+
+**Armazenamento**, em paralelo, com o mesmo dado nos dois lados:
+* A planilha Excel, que tambem guarda o cadastro editavel de colaboradores (nome, e-mail, area) e as proprias formulas de calculo.
+* O Postgres/Supabase, schema relacional consultado pelo dashboard web, com controle de acesso via Row Level Security.
+
+**Visualizacao**: a propria planilha (abas CALCULOS, INDICADORES, GRAFICOS) e o dashboard web, que le direto do Postgres.
+
+## Projetos Relacionados
+
+* **quimia-dashboard**: o site que le este mesmo Postgres, sem nunca escrever nele.
+* **task-time-sync-docs**: documentacao tecnica mais detalhada (arquitetura, modelo de dados, decisoes de design), publicada em https://ndelecrodev.github.io/task-time-sync-docs/
