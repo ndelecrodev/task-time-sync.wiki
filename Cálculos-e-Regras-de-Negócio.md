@@ -1,18 +1,19 @@
-## Cálculos e Regras de Negócio
+As metricas sao geradas automaticamente, tanto na aba CALCULOS do Excel (por formula) quanto no dashboard web (calculado no navegador a partir do que o Postgres devolve). As duas fontes seguem a mesma regra de negocio.
 
-Todas as métricas gerenciais são geradas de forma automática na aba de cálculos do Excel, seguindo definições padronizadas de negócio.
+## Criterio de Conclusao
 
-### Critério de Conclusão
-Uma tarefa é considerada concluída e computada para as métricas de entrega apenas se o campo data_conclusao estiver preenchido com uma data válida. Status textuais isolados não determinam a conclusão no motor de cálculo.
+Uma tarefa conta como concluida quando o campo data_conclusao esta preenchido. O texto do status nao decide isso sozinho.
 
-### Identificação de Atraso
-O sistema realiza uma validação lógica diária. Se a data limite (prazo) for menor que a data atual e a tarefa não possuir o campo data_conclusao preenchido, ela recebe automaticamente a marca de atrasada.
+## Identificacao de Atraso
 
-### Fórmulas Aplicadas
-O sistema utiliza duas fórmulas fundamentais para a análise de eficiência:
+Uma tarefa e atrasada quando prazo e anterior a data atual e data_conclusao esta vazio. As duas condicoes precisam ser verdadeiras ao mesmo tempo: uma tarefa concluida depois do prazo nao conta como atrasada nas metricas atuais, embora tenha sido entregue fora do prazo original.
 
-A produtividade mede a eficiência de entrega por tempo investido:
-Produtividade = Tarefas Concluídas / Horas Trabalhadas
+## Tarefas Arquivadas
 
-O percentual de conclusão mede o avanço geral do escopo mapeado:
-Percentual de Conclusão = Tarefas Concluídas / Total de Tarefas
+Uma tarefa cujo arquivada_em esta preenchido (porque ela saiu do resultado da busca ao Jira) e excluida de toda metrica: total, concluidas, abertas e atrasadas. O motivo e evitar que uma tarefa que nao existe mais continue contaminando as estatisticas de produtividade de alguem.
+
+## Formulas Aplicadas
+
+Produtividade = tarefas concluidas / horas trabalhadas
+
+Percentual de conclusao = tarefas concluidas / total de tarefas
