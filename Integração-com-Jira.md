@@ -1,14 +1,22 @@
-## Integração com Jira
+A comunicacao com as duas ferramentas acontece via API, sem exportacao manual de arquivo.
 
-A comunicação com o software de gestão de projetos ocorre através de requisições diretas, eliminando processos de exportação manual de arquivos CSV.
+## Jira
 
-### Funcionamento da Integração
-O script Python utiliza uma biblioteca de conexão para se autenticar nos servidores do Jira usando um token de acesso seguro. Uma vez autenticado, o script executa uma consulta JQL (Jira Query Language) configurada para extrair apenas o escopo de tarefas do projeto desejado. Os dados retornados em formato estruturado são mapeados e limpos pelo Pandas antes de serem inseridos no Excel.
+O pipeline autentica com um token de API e roda uma consulta JQL configuravel (JIRA_JQL), com paginacao. Os dados retornados sao validados com Pydantic antes de seguir para o Excel e o Postgres; uma issue com campo fora do esperado (por exemplo, uma prioridade nao mapeada) e descartada com aviso, nao derruba a sincronizacao inteira.
 
 ### Campos Mapeados do Jira
-A integração captura os metadados nativos do Jira e os converte para a estrutura local:
-* Chave da tarefa (Key) mapeada para o id.
-* Resumo (Summary) mapeado para o titulo.
-* Usuário atribuído (Assignee) mapeado para o responsavel.
-* Nível de prioridade (Priority) traduzido para a escala interna.
-* Estado (Status) mapeado diretamente para o monitoramento de fluxo.
+
+* key -> id
+* fields.summary -> titulo
+* fields.assignee.displayName (ou e-mail, quando disponivel) -> responsavel, resolvido para um nome canonico via o cadastro em DIM_FUNCIONARIO
+* fields.priority.name -> prioridade
+* fields.status.name -> status
+* Campo customizado configurado em JIRA_CUSTOMFIELD_AREA -> area
+* fields.issuetype.name -> tipo
+* fields.labels -> etiquetas
+
+## Clockify
+
+Para cada usuario do workspace, o pipeline busca os apontamentos de hora via API, com paginacao por cabecalho Last-Page. Um apontamento com timer ainda ativo (duracao nula) e ignorado nessa execucao e recolhido depois.
+
+O e-mail de cada apontamento e resolvido para o mesmo nome canonico usado no lado do Jira, via o cadastro em DIM_FUNCIONARIO. E assim que uma pessoa aparece como uma so, mesmo usando e-mails diferentes nas duas ferramentas.
