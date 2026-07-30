@@ -1,27 +1,37 @@
-## Estrutura de Dados
+Os dados existem em dois lugares em paralelo: a planilha Excel e o Postgres (Supabase). O pipeline escreve nos dois a cada execucao, um upsert por linha em cada.
 
-O banco de dados local no Excel é normalizado e dividido em abas específicas para evitar a redundância de informações.
+## Na Planilha Excel
 
 ### BASE_TAREFAS
-Contém o histórico e o estado atual de todas as atividades extraídas do gerenciador de projetos.
-* id: Código identificador único da tarefa no Jira.
-* titulo: Nome descritivo da atividade.
-* responsavel: Identificação do colaborador alocado.
-* area: Setor ou especialidade da tarefa.
-* prioridade: Grau de criticidade da demanda.
-* status: Etapa atual do fluxo de trabalho.
-* data_inicio: Registro de quando o trabalho foi iniciado.
-* prazo: Data limite original para a entrega.
-* data_conclusao: Registro de finalização da atividade.
-* dias_restantes: Contador numérico até a data limite.
-* atrasado: Indicador binário de atraso.
-* status_prazo: Classificação textual do status do cronograma.
+Uma linha por tarefa do Jira.
+
+* id: chave da issue no Jira.
+* titulo, responsavel, area, prioridade, status, tipo, criador.
+* data_criacao, prazo, data_conclusao, data_atualizacao.
+* dias_restantes, atrasado, status_prazo: calculados por formula do Excel, nunca escritos pelo Python.
+* arquivada_em: escrito pelo Python quando a tarefa some do Jira. Unico campo ainda tocado numa linha arquivada; todo o resto fica congelado no ultimo valor conhecido.
 
 ### BASE_HORAS
-Repositório focado no apontamento temporal da equipe.
-* funcionario: Nome do profissional.
-* data: Dia em que o trabalho foi realizado.
-* horas: Volume de tempo dedicado neste registro.
+Um apontamento de hora do Clockify por linha: id, funcionario, data, horas.
 
-### DIM_FUNCIONARIOS
-Tabela dimensional com dados cadastrais e de estrutura dos colaboradores, utilizada para criar relacionamentos com as bases de tarefas e horas sem duplicar informações de texto.
+### DIM_FUNCIONARIO
+Cadastro editavel de colaboradores: id_funcionario, nome, jira_email, clockify_email, photo_url. E a unica aba pensada para edicao manual; o resto do arquivo e escrito pela automacao.
+
+### DIM_FUNCIONARIO_AREA / FATO_FUNCIONARIO_AREA
+Areas distintas e o vinculo de cada colaborador com uma ou mais areas (relacao N:N).
+
+### DIM_ETIQUETAS / FATO_TAREFA_ETIQUETA
+Etiquetas distintas do Jira e sua associacao com tarefas (N:N).
+
+## No Postgres (Supabase)
+
+Schema definido via SQLAlchemy (ORM), espelhando a planilha, consultado pelo dashboard web:
+
+* funcionarios: identidade de colaboradores, sincronizada de DIM_FUNCIONARIO.
+* tarefas: uma linha por tarefa. arquivada_em marca quando ela saiu do Jira.
+* detalhes_tarefa: descricao longa de cada tarefa.
+* horas: apontamentos do Clockify.
+* etiquetas / tarefa_etiqueta: etiquetas e sua associacao com tarefas.
+* areas / funcionario_area: areas e o vinculo N:N com cada colaborador.
+
+Colunas de chave estrangeira para colaborador aceitam nulo quando a pessoa nao pode ser identificada automaticamente.
