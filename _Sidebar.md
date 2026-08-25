@@ -19,7 +19,7 @@
   * Na Planilha Excel
   * No Postgres
 
-* [Integracao com Jira e Clockify](https://github.com/ndelecrodev/task-time-sync/wiki/Integra%C3%A7%C3%A3o-com-Jira)
+* [Integracao com Clickup e Clockify](https://github.com/ndelecrodev/task-time-sync/wiki/Integra%C3%A7%C3%A3o-com-Clickup)
   * Jira
   * Clockify
 
