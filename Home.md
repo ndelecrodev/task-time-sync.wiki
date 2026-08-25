@@ -1,9 +1,9 @@
-O **task-time-sync** e um pipeline Python que sincroniza tarefas do Jira e apontamentos de hora do Clockify. Cada execucao atualiza tres destinos: uma planilha Excel, um banco Postgres hospedado no Supabase, e alertas de prazo no Microsoft Teams. Um dashboard web separado (quimia-dashboard) le o mesmo Postgres para dar ao time uma visao em tempo real, sem depender de abrir a planilha.
+O **task-time-sync** e um pipeline Python que sincroniza tarefas do Clickup e apontamentos de hora do Clockify. Cada execucao atualiza tres destinos: uma planilha Excel, um banco Postgres hospedado no Supabase, e alertas de prazo no Microsoft Teams. Um dashboard web separado (quimia-dashboard) le o mesmo Postgres para dar ao time uma visao em tempo real, sem depender de abrir a planilha.
 
 ## Objetivos do Sistema
 
-* Unir tarefas do Jira e horas do Clockify numa unica fonte, sem exportacao manual.
-* Manter historico completo: nada e apagado. Uma tarefa que some do Jira e arquivada, nao removida.
+* Unir tarefas do Clickup e horas do Clockify numa unica fonte, sem exportacao manual.
+* Manter historico completo: nada e apagado. Uma tarefa que some do Clickup e arquivada, nao removida.
 * Avisar o time no Teams antes que um prazo seja perdido.
 * Dar visibilidade em tempo real via um dashboard web, sem depender de quem abriu a planilha por ultimo.
 
@@ -11,7 +11,7 @@ O **task-time-sync** e um pipeline Python que sincroniza tarefas do Jira e apont
 
 O sistema tem tres camadas.
 
-**Coleta (Python)**: autentica no Jira e no Clockify, busca dado bruto, valida com Pydantic e grava nos dois destinos de armazenamento. Roda uma vez por dia, agendado via GitHub Actions.
+**Coleta (Python)**: autentica no Clickup e no Clockify, busca dado bruto, valida com Pydantic e grava nos dois destinos de armazenamento. Roda uma vez por dia, agendado via GitHub Actions.
 
 **Armazenamento**, em paralelo, com o mesmo dado nos dois lados:
 * A planilha Excel, que tambem guarda o cadastro editavel de colaboradores (nome, e-mail, area) e as proprias formulas de calculo.
