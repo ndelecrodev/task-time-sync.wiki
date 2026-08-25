@@ -2,7 +2,7 @@ Existem duas formas de visualizar os dados do projeto: dentro da propria planilh
 
 ## KPIs Principais
 
-* Tarefas totais / concluidas / abertas / atrasadas: contagem por colaborador, excluindo tarefas arquivadas (que sairam do Jira).
+* Tarefas totais / concluidas / abertas / atrasadas: contagem por colaborador, excluindo tarefas arquivadas (que sairam do clickup).
 * Horas apontadas: soma do Clockify por colaborador ou por periodo.
 * Produtividade: tarefas concluidas dividido por horas apontadas.
 * Status geral do projeto: contagem de tarefas por status do fluxo de trabalho (Backlog, To Do, In Progress, Code Review, Testing, Done).
@@ -22,4 +22,4 @@ No dashboard web, cada grafico existe tanto na visao de uma pessoa quanto na vis
 
 Produtividade baixa combinada com muitas horas apontadas costuma indicar tarefa mais complexa do que o esperado, nao necessariamente baixo desempenho.
 
-Uma tarefa que desaparece do Jira (fechada fora de escopo, movida, apagada) e arquivada, nao removida. Ela some do dashboard web e para de contar nas metricas de CALCULOS, mas continua existindo tanto no Postgres quanto na planilha, para consulta futura.
+Uma tarefa que desaparece do Clickup (fechada fora de escopo, movida, apagada) e arquivada, nao removida. Ela some do dashboard web e para de contar nas metricas de CALCULOS, mas continua existindo tanto no Postgres quanto na planilha, para consulta futura.
