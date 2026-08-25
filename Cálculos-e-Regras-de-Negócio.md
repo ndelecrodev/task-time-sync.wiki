@@ -10,7 +10,7 @@ Uma tarefa e atrasada quando prazo e anterior a data atual e data_conclusao esta
 
 ## Tarefas Arquivadas
 
-Uma tarefa cujo arquivada_em esta preenchido (porque ela saiu do resultado da busca ao Jira) e excluida de toda metrica: total, concluidas, abertas e atrasadas. O motivo e evitar que uma tarefa que nao existe mais continue contaminando as estatisticas de produtividade de alguem.
+Uma tarefa cujo arquivada_em esta preenchido (porque ela saiu do resultado da busca ao Clickup) e excluida de toda metrica: total, concluidas, abertas e atrasadas. O motivo e evitar que uma tarefa que nao existe mais continue contaminando as estatisticas de produtividade de alguem.
 
 ## Formulas Aplicadas
 
